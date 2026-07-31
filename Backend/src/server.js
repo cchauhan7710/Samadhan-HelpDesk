@@ -9,7 +9,7 @@ import ticketRoutes from "./routes/ticketRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import headAdminRoutes from "./routes/headAdminRoutes.js";
 import contactRoute from "./routes/contact.js";
-import chatbotRoutes from "./routes/chatbotRoutes.js"; // ✅ IMPORTED
+import chatbotRoutes from "./routes/chatbotRoutes.js"; 
 import externalTicketApi from "./routes/externalTicketApi.js";
 import technicianRoutes from "./routes/technicianRoutes.js";
 
@@ -31,9 +31,9 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/headadmin", headAdminRoutes);
 app.use("/api", contactRoute);
-app.use("/api", chatbotRoutes);   // ⭐⭐⭐ FIX: ADD CHATBOT ROUTES
+app.use("/api", chatbotRoutes);   
 app.use("/api/technician", technicianRoutes);
-app.use("/uploads", express.static("uploads")); // for images
+app.use("/uploads", express.static("uploads")); 
 
 
 //API For ticket creation from another platform 
@@ -44,15 +44,15 @@ app.get("/", (req, res) => {
   res.send("SAMADHAN Helpdesk API is running perfectly! 🚀");
 });
 
-// 🚨 404 LOGGER 🚨
+//  404 LOGGER 
 app.use((req, res, next) => {
   console.log(`❌ 404 NOT FOUND: ${req.method} ${req.originalUrl}`);
   res.status(404).json({ message: "Route not found" });
 });
 
-// 🚀 Start Server
+//  Start Server
 app.listen(process.env.PORT, () =>
-  console.log(`✅ Server running on port ${process.env.PORT}`)
+  console.log(` Server running on port ${process.env.PORT}`)
 );
-console.log("✅ LOADED API KEY:", process.env.EXTERNAL_API_KEY);
-console.log("✅ EXTERNAL API KEY:", process.env.EXTERNAL_API_KEY);
+console.log(" LOADED API KEY:", process.env.EXTERNAL_API_KEY);
+console.log(" EXTERNAL API KEY:", process.env.EXTERNAL_API_KEY);
