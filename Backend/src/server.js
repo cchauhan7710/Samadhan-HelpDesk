@@ -25,7 +25,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// 🧭 Routes
+//  Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/tickets", ticketRoutes);
@@ -46,7 +46,7 @@ app.get("/", (req, res) => {
 
 //  404 LOGGER 
 app.use((req, res, next) => {
-  console.log(`❌ 404 NOT FOUND: ${req.method} ${req.originalUrl}`);
+  console.log(` 404 NOT FOUND: ${req.method} ${req.originalUrl}`);
   res.status(404).json({ message: "Route not found" });
 });
 
